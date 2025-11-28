@@ -4,6 +4,8 @@ const randomBtn = document.getElementById("random-btn");
 const modelBtn = document.getElementById("model-btn");
 const modelSelect = document.getElementById("model-select");
 const paletteContainer = document.getElementById("palette");
+const saveBtn = document.getElementById("save-btn");
+const savedContainer = document.getElementById("saved-palettes");
 
 // Load available models from the list
 async function loadModels() {
@@ -63,6 +65,9 @@ async function getPaletteByModel() {
 //Display physical palette on the page
  
 function displayPalette(colors) {
+    paletteContainer.innerHTML ="";
+    lastPalette = colors;
+
     colors.forEach(rgb => {
         // Convert from {r, g, b} to CSS rgb (r, g, b)
         const rgbString = `rgb(${rgb[0]}, ${rgb[1]}, ${rgb[2]})`;
@@ -79,11 +84,37 @@ function displayPalette(colors) {
   });
 }
 
+// Saved Palettes
+
+function savePalette() {
+    if (lastPalette.length === 0) {
+        alert("No palette to save!");
+        return;
+    }
+
+    const container = document.createElement("div");
+    container.style.margin = "15px 0";
+    container.style.display = "flex";
+
+    lastPalette.forEach(rgb => {
+        const div = document.createElement("div");
+        div.style.backgroundColor = `rgb(${rgb[0]}, ${rgb[1]}, ${rgb[2]})`;
+        div.style.height = "60px";
+        div.style.width = "60px";
+        div.style.marginRight = "5px";
+        div.style.border = "1px solid #000";
+        container.appendChild(div);
+    });
+
+    savedContainer.appendChild(container);
+}
+
 
 // EVENT LISTENERS
 
 randomBtn.addEventListener("click", getRandomPalette);
 modelBtn.addEventListener("click", getPaletteByModel);
+saveBtn.addEventListener("click", savePalette);
 
 // RUN THIS WHEN THE PAGE LOADS
 
