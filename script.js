@@ -7,6 +7,7 @@ const paletteContainer = document.getElementById("palette");
 const saveBtn = document.getElementById("save-btn");
 const savedContainer = document.getElementById("saved-palettes");
 const rgbTextBox = document.getElementById("rgb-text");
+const copyBtn = document.getElementById("copy-btn");
 
 // Load available models from the list
 async function loadModels() {
@@ -97,6 +98,22 @@ function displayPalette(colors) {
   });
 }
 
+function copyRGBs() {
+    const text =rgbTextBox.innerText;
+
+    if(!text) {
+        alert("No RGB codes to copy");
+        return;
+    }
+
+      navigator.clipboard.writeText(text)
+        .then(() => {
+            alert("RGB codes copied!");
+        })
+        .catch(() => {
+            alert("Unable to copy RGB codes");
+        });
+}
 
 // Saved Palettes
 
@@ -129,6 +146,7 @@ function savePalette() {
 randomBtn.addEventListener("click", getRandomPalette);
 modelBtn.addEventListener("click", getPaletteByModel);
 saveBtn.addEventListener("click", savePalette);
+copyBtn.addEventListener("click", copyRGBs);
 
 // RUN THIS WHEN THE PAGE LOADS
 
