@@ -68,23 +68,33 @@ async function getPaletteByModel() {
  
 function displayPalette(colors) {
     paletteContainer.innerHTML ="";
-    rgbTextBox.innerHTML= "";
     lastPalette = colors;
 
     //Loop for drawing color squares/visual palette
     colors.forEach(rgb => {
         // Convert from {r, g, b} to CSS rgb (r, g, b)
         const rgbString = `rgb(${rgb[0]}, ${rgb[1]}, ${rgb[2]})`;
+        
+        // Wrapper for palette + RGB code so they line up
+        const wrapper = document.createElement("div");
+        wrapper.classList.add("color-wrapper");
 
-         const div = document.createElement("div");
-         div.style.backgroundColor = rgbString;
-         div.style.height = "80px";
-         div.style.width = "80px";
-         div.style.display = "inline-block";
-        div.style.margin = "5px";
-        div.style.border = "1px solid #000";
+        // Color box/Palette
+        const box = document.createElement("div");
+        box.style.backgroundColor = rgbString;
+        box.style.width = "80px";
+        box.style.height = "80px";
+        box.style.border = "1px solid #000";
 
-    paletteContainer.appendChild(div);
+        //RGB code text
+        const label = document.createElement("p");
+        label.textContent = rgbString;
+        label.style.margin = "5px 0 0 0";
+        label.style.textAlign = "center";
+
+    wrapper.appendChild(box);
+    wrapper.appendChild(label);
+    paletteContainer.appendChild(wrapper);
     });
 
     //Add RGB text to output
