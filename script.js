@@ -67,7 +67,8 @@ async function getPaletteByModel() {
 //Display physical palette on the page
  
 function displayPalette(colors) {
-    paletteContainer.innerHTML ="";
+    paletteContainer.innerHTML =""; //Clear previous palette
+    rgbTextBox.innerHTML = ""; //Clear previous RGB codes
     lastPalette = colors;
 
     //Loop for drawing color squares/visual palette
@@ -97,15 +98,6 @@ function displayPalette(colors) {
     paletteContainer.appendChild(wrapper);
     });
 
-    //Add RGB text to output
-    colors.forEach(rgb => {
-    const rgbString = `rgb(${rgb[0]}, ${rgb[1]}, ${rgb[2]})`;
-
-    const p = document.createElement("p");
-    p.textContent = rgbString;
-
-    rgbTextBox.appendChild(p);
-  });
 }
 
 function copyRGBs() {
