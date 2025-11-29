@@ -5,22 +5,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Color Design Generator</title>
 <link rel="stylesheet" href="style.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&family=Limelight&display=swap" rel="stylesheet">
+
 </head>
 <body>
     <h1>Welcome to Color Design Generator!</h1>
     <p>What would you like to do?</p>
 
-    <button id="random-btn">Generate Random Palette</button>
+    <div id="button-row">
+        <button id="random-btn">Generate Random Palette</button>
 
-    <p>Or</p>
+        <p>Or</p>
 
-    <button id="model-btn">Choose a Palette Model</button>
-    <select id="model-select"></select>
+        <button id="model-btn">Choose a Palette Model</button>
+        <select id="model-select"></select>
+    </div>
 
     <div id="palette-container">
         <div id="palette"></div>
         <div id="rgb-text"></div>
     </div>
+
+
      <button id="copy-btn">Copy RGB Codes</button>
     
     

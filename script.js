@@ -3,11 +3,14 @@
 const randomBtn = document.getElementById("random-btn");
 const modelBtn = document.getElementById("model-btn");
 const modelSelect = document.getElementById("model-select");
-const paletteContainer = document.getElementById("palette");
+const paletteContainer = document.getElementById("palette-container");
 const saveBtn = document.getElementById("save-btn");
 const savedContainer = document.getElementById("saved-palettes");
 const rgbTextBox = document.getElementById("rgb-text");
 const copyBtn = document.getElementById("copy-btn");
+
+//Keep the last generated palette
+let lastPalette =[];
 
 // Load available models from the list
 async function loadModels() {
@@ -68,7 +71,7 @@ async function getPaletteByModel() {
  
 function displayPalette(colors) {
     paletteContainer.innerHTML =""; //Clear previous palette
-    rgbTextBox.innerHTML = ""; //Clear previous RGB codes
+    rgbTextBox.innerHTML = ""; //Clear previous RGB
     lastPalette = colors;
 
     //Loop for drawing color squares/visual palette
@@ -83,6 +86,8 @@ function displayPalette(colors) {
         // Color box/Palette
         const box = document.createElement("div");
         box.style.backgroundColor = rgbString;
+        box.style.display = "inline-block";
+        box.style.margin = "0 10px";
         box.style.width = "80px";
         box.style.height = "80px";
         box.style.border = "1px solid #000";
@@ -98,6 +103,15 @@ function displayPalette(colors) {
     paletteContainer.appendChild(wrapper);
     });
 
+    //Add RGB text to output
+    colors.forEach(rgb => {
+    const rgbString = `rgb(${rgb[0]}, ${rgb[1]}, ${rgb[2]})`;
+
+    const p = document.createElement("p");
+    p.textContent = rgbString;
+
+    rgbTextBox.appendChild(p);
+  });
 }
 
 function copyRGBs() {
